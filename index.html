@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego de memoria con escudos de clubes de futbol. Proyecto final de Desarrollo y Arquitecturas Web.">
+    <title>Copa Memotest | Juego de memoria con escudos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="tema-oscuro">
+    <header class="cabecera">
+        <div class="cabecera__marca">
+            <span class="cabecera__pelota" aria-hidden="true"></span>
+            <h1 class="cabecera__titulo">Copa Memotest</h1>
+        </div>
+        <nav class="navegacion" aria-label="Navegacion principal">
+            <ul class="navegacion__lista">
+                <li><a class="navegacion__enlace navegacion__enlace--activo" href="index.html">Juego</a></li>
+                <li><a class="navegacion__enlace" href="contacto.html">Contacto</a></li>
+                <li><a class="navegacion__enlace" href="https://github.com/FernandoAlmansa/Final_DAW_Almansa_Fernando" target="_blank" rel="noopener noreferrer">Repositorio</a></li>
+                <li><a class="navegacion__enlace" href="https://fernandoalmansa.github.io/Final_DAW_Almansa_Fernando/" target="_blank" rel="noopener noreferrer">Github Pages</a></li>
+            </ul>
+        </nav>
+        <div class="cabecera__acciones">
+            <button class="boton boton--icono" id="boton-sonido" type="button" aria-pressed="true">Sonido: si</button>
+            <button class="boton boton--icono" id="boton-tema" type="button">Modo claro</button>
+        </div>
+    </header>
+    <main class="contenido">
+        <section class="pantalla pantalla--inicio" id="pantalla-inicio" aria-labelledby="titulo-inicio">
+            <div class="tarjeta">
+                <p class="tarjeta__volanta">Torneo de memoria</p>
+                <h2 class="tarjeta__titulo" id="titulo-inicio">Encontra los escudos gemelos</h2>
+                <p class="tarjeta__texto">Doce clubes, un tablero dado vuelta y un cronometro que no perdona. Elegi tu nombre y la dificultad para salir a la cancha.</p>
+                <form class="formulario" id="form-inicio" novalidate>
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="campo-nombre">Nombre del jugador</label>
+                        <input class="campo__control" id="campo-nombre" type="text" name="nombre" maxlength="20" autocomplete="off" placeholder="Minimo 3 caracteres">
+                        <p class="campo__error esta-oculto" id="error-nombre" role="alert"></p>
+                    </div>
+                    <fieldset class="campo campo--opciones">
+                        <legend class="campo__etiqueta">Nivel de dificultad</legend>
+                        <div class="opciones">
+                            <label class="opcion" for="nivel-facil">
+                                <input class="opcion__control" id="nivel-facil" type="radio" name="nivel" value="facil">
+                                <span class="opcion__caja">
+                                    <span class="opcion__nombre">Facil</span>
+                                    <span class="opcion__detalle">4 x 4 &middot; 8 pares</span>
+                                </span>
+                            </label>
+                            <label class="opcion" for="nivel-medio">
+                                <input class="opcion__control" id="nivel-medio" type="radio" name="nivel" value="medio">
+                                <span class="opcion__caja">
+                                    <span class="opcion__nombre">Medio</span>
+                                    <span class="opcion__detalle">5 x 4 &middot; 10 pares</span>
+                                </span>
+                            </label>
+                            <label class="opcion" for="nivel-dificil">
+                                <input class="opcion__control" id="nivel-dificil" type="radio" name="nivel" value="dificil">
+                                <span class="opcion__caja">
+                                    <span class="opcion__nombre">Dificil</span>
+                                    <span class="opcion__detalle">6 x 6 &middot; 18 pares</span>
+                                </span>
+                            </label>
+                        </div>
+                        <p class="campo__error esta-oculto" id="error-nivel" role="alert"></p>
+                    </fieldset>
+                    <label class="interruptor" for="campo-progresivo">
+                        <input class="interruptor__control" id="campo-progresivo" type="checkbox">
+                        <span class="interruptor__texto">Modo progresivo: empeza en facil y avanza de nivel acumulando puntos.</span>
+                    </label>
+                    <div class="formulario__acciones">
+                        <button class="boton boton--principal" id="boton-comenzar" type="submit">Salir a la cancha</button>
+                        <button class="boton boton--secundario" id="boton-ranking" type="button">Ver ranking</button>
+                        <button class="boton boton--secundario" id="boton-ayuda" type="button">Como se juega</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <section class="pantalla pantalla--juego esta-oculto" id="pantalla-juego" aria-labelledby="titulo-juego">
+            <h2 class="titulo-seccion" id="titulo-juego">Partido en juego</h2>
+            <div class="marcador">
+                <div class="marcador__bloque marcador__bloque--jugador">
+                    <span class="marcador__etiqueta">Jugador</span>
+                    <span class="marcador__valor" id="dato-jugador">-</span>
+                </div>
+                <div class="marcador__bloque">
+                    <span class="marcador__etiqueta">Nivel</span>
+                    <span class="marcador__valor" id="dato-nivel">-</span>
+                </div>
+                <div class="marcador__bloque">
+                    <span class="marcador__etiqueta">Pares</span>
+                    <span class="marcador__valor marcador__valor--cifra" id="dato-pares">0 / 0</span>
+                </div>
+                <div class="marcador__bloque">
+                    <span class="marcador__etiqueta">Intentos</span>
+                    <span class="marcador__valor marcador__valor--cifra" id="dato-intentos">0</span>
+                </div>
+                <div class="marcador__bloque">
+                    <span class="marcador__etiqueta">Errores</span>
+                    <span class="marcador__valor marcador__valor--cifra" id="dato-errores">0</span>
+                </div>
+                <div class="marcador__bloque marcador__bloque--destacado">
+                    <span class="marcador__etiqueta">Puntaje</span>
+                    <span class="marcador__valor marcador__valor--cifra" id="dato-puntaje">0</span>
+                </div>
+                <div class="marcador__bloque marcador__bloque--destacado">
+                    <span class="marcador__etiqueta">Tiempo</span>
+                    <span class="marcador__valor marcador__valor--cifra" id="dato-tiempo">00:00</span>
+                </div>
+            </div>
+            <p class="aviso" id="aviso-juego" role="status">Toca una carta para arrancar el cronometro.</p>
+            <div class="tablero" id="tablero"></div>
+            <div class="acciones-juego">
+                <button class="boton boton--principal" id="boton-reiniciar" type="button">Reiniciar partida</button>
+                <button class="boton boton--secundario" id="boton-nueva-partida" type="button">Cambiar jugador o nivel</button>
+                <button class="boton boton--secundario" id="boton-ranking-juego" type="button">Ver ranking</button>
+            </div>
+        </section>
+    </main>
+    <footer class="pie">
+        <p class="pie__texto">Proyecto final de Desarrollo y Arquitecturas Web &middot; Escudos ficticios creados para este trabajo.</p>
+        <ul class="pie__lista">
+            <li><a class="pie__enlace" href="contacto.html">Contacto</a></li>
+            <li><a class="pie__enlace" href="https://github.com/FernandoAlmansa/Final_DAW_Almansa_Fernando" target="_blank" rel="noopener noreferrer">Codigo en Github</a></li>
+            <li><a class="pie__enlace" href="https://fernandoalmansa.github.io/Final_DAW_Almansa_Fernando/" target="_blank" rel="noopener noreferrer">Version publicada</a></li>
+        </ul>
+    </footer>
+    <div class="modal esta-oculto" id="modal-resultado" role="dialog" aria-modal="true" aria-labelledby="titulo-resultado">
+        <div class="modal__caja">
+            <p class="modal__volanta" id="volanta-resultado">Partida terminada</p>
+            <h2 class="modal__titulo" id="titulo-resultado">Ganaste</h2>
+            <ul class="resumen" id="resumen-resultado"></ul>
+            <p class="modal__texto" id="detalle-puntaje"></p>
+            <div class="modal__acciones">
+                <button class="boton boton--principal" id="boton-jugar-otra" type="button">Jugar otra vez</button>
+                <button class="boton boton--secundario" id="boton-ver-ranking-final" type="button">Ver ranking</button>
+                <button class="boton boton--secundario" id="boton-cerrar-resultado" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal esta-oculto" id="modal-nivel" role="dialog" aria-modal="true" aria-labelledby="titulo-nivel">
+        <div class="modal__caja">
+            <p class="modal__volanta">Modo progresivo</p>
+            <h2 class="modal__titulo" id="titulo-nivel">Nivel superado</h2>
+            <ul class="resumen" id="resumen-nivel"></ul>
+            <div class="modal__acciones">
+                <button class="boton boton--principal" id="boton-siguiente-nivel" type="button">Siguiente nivel</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal esta-oculto" id="modal-ranking" role="dialog" aria-modal="true" aria-labelledby="titulo-ranking">
+        <div class="modal__caja modal__caja--ancha">
+            <p class="modal__volanta">Historial local</p>
+            <h2 class="modal__titulo" id="titulo-ranking">Ranking de partidas</h2>
+            <div class="campo campo--linea">
+                <label class="campo__etiqueta" for="selector-orden">Ordenar por</label>
+                <select class="campo__control campo__control--corto" id="selector-orden">
+                    <option value="puntaje">Puntaje</option>
+                    <option value="fecha">Fecha</option>
+                    <option value="duracion">Duracion</option>
+                    <option value="nivel">Nivel</option>
+                </select>
+            </div>
+            <p class="aviso esta-oculto" id="ranking-vacio">Todavia no hay partidas guardadas.</p>
+            <div class="tabla-contenedor">
+                <table class="tabla" id="tabla-ranking">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Jugador</th>
+                            <th scope="col">Nivel</th>
+                            <th scope="col">Puntaje</th>
+                            <th scope="col">Intentos</th>
+                            <th scope="col">Errores</th>
+                            <th scope="col">Duracion</th>
+                            <th scope="col">Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-ranking"></tbody>
+                </table>
+            </div>
+            <div class="modal__acciones">
+                <button class="boton boton--peligro" id="boton-borrar-ranking" type="button">Borrar historial</button>
+                <button class="boton boton--secundario" id="boton-cerrar-ranking" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal esta-oculto" id="modal-confirmar" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar">
+        <div class="modal__caja modal__caja--angosta">
+            <h2 class="modal__titulo" id="titulo-confirmar">Borrar el historial</h2>
+            <p class="modal__texto">Se van a eliminar todas las partidas guardadas en este navegador. La accion no se puede deshacer.</p>
+            <div class="modal__acciones">
+                <button class="boton boton--peligro" id="boton-confirmar-borrado" type="button">Si, borrar</button>
+                <button class="boton boton--secundario" id="boton-cancelar-borrado" type="button">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal esta-oculto" id="modal-ayuda" role="dialog" aria-modal="true" aria-labelledby="titulo-ayuda">
+        <div class="modal__caja">
+            <p class="modal__volanta">Reglamento</p>
+            <h2 class="modal__titulo" id="titulo-ayuda">Como se juega</h2>
+            <ol class="lista-numerada">
+                <li class="lista-numerada__item">Escribi tu nombre, elegi el nivel y comenza la partida.</li>
+                <li class="lista-numerada__item">Da vuelta dos cartas por turno buscando dos escudos iguales.</li>
+                <li class="lista-numerada__item">Si coinciden, quedan descubiertas y sumas puntos.</li>
+                <li class="lista-numerada__item">Si no coinciden, se ocultan de nuevo y perdes puntos.</li>
+                <li class="lista-numerada__item">La partida termina cuando encontras todos los pares del tablero.</li>
+            </ol>
+            <h3 class="modal__subtitulo">Formula de puntaje</h3>
+            <ul class="lista-datos">
+                <li class="lista-datos__item">Par correcto: mas 100 puntos.</li>
+                <li class="lista-datos__item">Racha: mas 25 puntos extra por cada acierto consecutivo despues del primero, hasta 100.</li>
+                <li class="lista-datos__item">Error: menos 10 puntos en facil, menos 20 en medio y menos 30 en dificil.</li>
+                <li class="lista-datos__item">Errores seguidos: la penalizacion se multiplica por la cantidad de errores consecutivos, hasta el triple.</li>
+                <li class="lista-datos__item">Tiempo: menos 1 punto por cada segundo jugado.</li>
+                <li class="lista-datos__item">Bonus por terminar: mas 300 en facil, mas 450 en medio y mas 600 en dificil.</li>
+                <li class="lista-datos__item">Bonus por rapidez y por pocos intentos al cerrar la partida.</li>
+                <li class="lista-datos__item">El puntaje nunca baja de cero.</li>
+            </ul>
+            <div class="modal__acciones">
+                <button class="boton boton--principal" id="boton-cerrar-ayuda" type="button">Entendido</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/estado.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/sonidos.js"></script>
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/interfaz.js"></script>
+    <script src="js/puntaje.js"></script>
+    <script src="js/temporizador.js"></script>
+    <script src="js/tablero.js"></script>
+    <script src="js/logica.js"></script>
+    <script src="js/eventos.js"></script>
+</body>
+</html>
