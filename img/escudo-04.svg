@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 152" role="img" aria-label="Escudo de Puerto Sur">
+    <title>Puerto Sur</title>
+    <defs>
+        <clipPath id="escudo-04">
+            <path d="M60 6 L114 26 V80 C114 114 90 136 60 148 C30 136 6 114 6 80 V26 Z"/>
+        </clipPath>
+    </defs>
+    <g clip-path="url(#escudo-04)">
+        <rect x="0" y="0" width="120" height="152" fill="#2b3a55"/>
+        <rect x="60" y="0" width="60" height="152" fill="#e8b84b"/>
+        <rect x="0" y="0" width="120" height="34" fill="#00000022"/>
+    </g>
+    <path d="M60 6 L114 26 V80 C114 114 90 136 60 148 C30 136 6 114 6 80 V26 Z" fill="none" stroke="#12151a" stroke-width="6"/>
+    <path d="M60 6 L114 26 V80 C114 114 90 136 60 148 C30 136 6 114 6 80 V26 Z" fill="none" stroke="#f4f6f3" stroke-width="2"/>
+    <text x="60" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#ffffff" stroke="#12151a" stroke-width="1.5">PS</text>
+</svg>

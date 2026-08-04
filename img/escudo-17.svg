@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 152" role="img" aria-label="Escudo de Litoral Verde">
+    <title>Litoral Verde</title>
+    <defs>
+        <clipPath id="escudo-17">
+            <path d="M60 6 L114 26 V80 C114 114 90 136 60 148 C30 136 6 114 6 80 V26 Z"/>
+        </clipPath>
+    </defs>
+    <g clip-path="url(#escudo-17)">
+        <rect x="0" y="0" width="120" height="152" fill="#2f8f4e"/>
+        <path d="M0 70 Q30 58 60 70 T120 70 V152 H0 Z" fill="#f4f6f3" opacity="0.9"/><path d="M0 88 Q30 76 60 88 T120 88 V152 H0 Z" fill="#f4f6f3" opacity="0.9"/><path d="M0 106 Q30 94 60 106 T120 106 V152 H0 Z" fill="#f4f6f3" opacity="0.9"/><path d="M0 124 Q30 112 60 124 T120 124 V152 H0 Z" fill="#f4f6f3" opacity="0.9"/>
+        <rect x="0" y="0" width="120" height="34" fill="#00000022"/>
+    </g>
+    <path d="M60 6 L114 26 V80 C114 114 90 136 60 148 C30 136 6 114 6 80 V26 Z" fill="none" stroke="#12151a" stroke-width="6"/>
+    <path d="M60 6 L114 26 V80 C114 114 90 136 60 148 C30 136 6 114 6 80 V26 Z" fill="none" stroke="#f4f6f3" stroke-width="2"/>
+    <text x="60" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#ffffff" stroke="#12151a" stroke-width="1.5">LV</text>
+</svg>
