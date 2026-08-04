@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de contacto del proyecto Copa Memotest.">
+    <title>Contacto | Copa Memotest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="tema-oscuro">
+    <header class="cabecera">
+        <div class="cabecera__marca">
+            <span class="cabecera__pelota" aria-hidden="true"></span>
+            <h1 class="cabecera__titulo">Copa Memotest</h1>
+        </div>
+        <nav class="navegacion" aria-label="Navegacion principal">
+            <ul class="navegacion__lista">
+                <li><a class="navegacion__enlace" href="index.html">Juego</a></li>
+                <li><a class="navegacion__enlace navegacion__enlace--activo" href="contacto.html">Contacto</a></li>
+                <li><a class="navegacion__enlace" href="https://github.com/FernandoAlmansa/Final_DAW_Almansa_Fernando" target="_blank" rel="noopener noreferrer">Repositorio</a></li>
+                <li><a class="navegacion__enlace" href="https://fernandoalmansa.github.io/Final_DAW_Almansa_Fernando/" target="_blank" rel="noopener noreferrer">Github Pages</a></li>
+            </ul>
+        </nav>
+        <div class="cabecera__acciones">
+            <button class="boton boton--icono" id="boton-tema" type="button">Modo claro</button>
+        </div>
+    </header>
+    <main class="contenido">
+        <section class="pantalla" aria-labelledby="titulo-contacto">
+            <div class="tarjeta">
+                <p class="tarjeta__volanta">Mesa de entradas</p>
+                <h2 class="tarjeta__titulo" id="titulo-contacto">Escribinos</h2>
+                <p class="tarjeta__texto">Dudas, ideas para nuevos escudos o algo que no funciona como esperabas. Al enviar se abre tu cliente de correo con el mensaje ya cargado.</p>
+                <form class="formulario" id="form-contacto" novalidate>
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="campo-nombre-contacto">Nombre</label>
+                        <input class="campo__control" id="campo-nombre-contacto" type="text" name="nombre" maxlength="40" autocomplete="name" placeholder="Nombre y apellido">
+                        <p class="campo__error esta-oculto" id="error-nombre-contacto" role="alert"></p>
+                    </div>
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="campo-mail">Mail</label>
+                        <input class="campo__control" id="campo-mail" type="text" name="mail" maxlength="60" autocomplete="email" placeholder="nombre@dominio.com">
+                        <p class="campo__error esta-oculto" id="error-mail" role="alert"></p>
+                    </div>
+                    <div class="campo">
+                        <label class="campo__etiqueta" for="campo-mensaje">Mensaje</label>
+                        <textarea class="campo__control campo__control--area" id="campo-mensaje" name="mensaje" rows="6" maxlength="600" placeholder="Contanos en pocas lineas"></textarea>
+                        <p class="campo__error esta-oculto" id="error-mensaje" role="alert"></p>
+                    </div>
+                    <p class="aviso esta-oculto" id="aviso-contacto" role="status"></p>
+                    <div class="formulario__acciones">
+                        <button class="boton boton--principal" id="boton-enviar" type="submit">Enviar mensaje</button>
+                        <button class="boton boton--secundario" id="boton-limpiar" type="button">Limpiar campos</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="pie">
+        <p class="pie__texto">Proyecto final de Desarrollo y Arquitecturas Web &middot; Escudos ficticios creados para este trabajo.</p>
+        <ul class="pie__lista">
+            <li><a class="pie__enlace" href="index.html">Volver al juego</a></li>
+            <li><a class="pie__enlace" href="https://github.com/FernandoAlmansa/Final_DAW_Almansa_Fernando" target="_blank" rel="noopener noreferrer">Codigo en Github</a></li>
+            <li><a class="pie__enlace" href="https://fernandoalmansa.github.io/Final_DAW_Almansa_Fernando/" target="_blank" rel="noopener noreferrer">Version publicada</a></li>
+        </ul>
+    </footer>
+    <script src="js/validaciones.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>
