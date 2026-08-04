@@ -1,0 +1,9 @@
+.vscode/
+.idea/
+.DS_Store
+.thumbnails/
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*~
